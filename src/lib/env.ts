@@ -14,7 +14,7 @@ export function env(): Env {
   if (!cached) {
     cached = envSchema.parse({
       MONGODB_URI: process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/kick_ref",
-      JWT_SECRET: process.env.JWT_SECRET ?? "",
+      JWT_SECRET: process.env.JWT_SECRET ?? "streamly-dev-secret-change-me-0123456789",
       PORT: process.env.PORT ?? "4002",
     });
   }

@@ -15,7 +15,6 @@ const userSchema = new Schema(
   },
   { timestamps: true, strict: true },
 );
-userSchema.index({ username: 1 });
 
 const categorySchema = new Schema(
   {
