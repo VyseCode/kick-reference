@@ -1,6 +1,6 @@
 import { ok, handleError, readJson } from "@/lib/errors";
 import { sendChatSchema } from "@/lib/schemas";
-import { requireUser, getSession } from "@/lib/auth";
+import { requireUser } from "@/lib/auth";
 import { ambientMessages, listChatMessages, sendChatMessage } from "@/lib/services/chat-service";
 
 export async function GET(request: Request, ctx: { params: Promise<{ slug: string }> }) {

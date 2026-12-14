@@ -114,7 +114,9 @@ const VOD_TITLES = [
 ];
 
 async function upsert(model: mongoose.Model<never>, seedKey: string, doc: Record<string, unknown>) {
-  await model.updateOne({ seedKey }, { $setOnInsert: { ...doc, seedKey } }, { upsert: true });
+  await (model as unknown as {
+    updateOne: (f: object, u: object, o: object) => Promise<unknown>;
+  }).updateOne({ seedKey }, { $setOnInsert: { ...doc, seedKey } }, { upsert: true });
 }
 
 async function main() {

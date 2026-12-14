@@ -8,6 +8,7 @@ export function serialize(doc: DocLike): Record<string, unknown> {
   const id = value._id;
   delete value._id;
   delete value.__v;
+  delete value.seedKey;
   value.id = String(id);
   return value;
 }

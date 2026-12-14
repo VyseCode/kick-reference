@@ -19,8 +19,9 @@ export async function hydrateChannels(channels: LeanChannel[]): Promise<Record<s
   const byId = new Map(owners.map((o) => [String(o._id), o]));
   return channels.map((c) => {
     const owner = byId.get(String(c.ownerId));
-    const { moderatorIds: _mods, ...rest } = c as LeanChannel & { moderatorIds?: unknown };
+    const { moderatorIds: _mods, seedKey: _seed, ...rest } = c as LeanChannel & { moderatorIds?: unknown; seedKey?: unknown };
     void _mods;
+    void _seed;
     return {
       ...serialize(rest as never),
       owner: owner

@@ -23,9 +23,11 @@ export default function SettingsPage() {
 
   useEffect(() => {
     if (!user) return;
-    setDisplayName(user.displayName);
-    setBio(user.bio);
-    setAvatarColor(user.avatarColor);
+    const t0 = window.setTimeout(() => {
+      setDisplayName(user.displayName);
+      setBio(user.bio);
+      setAvatarColor(user.avatarColor);
+    }, 0);
     let cancelled = false;
     api
       .get<{ subscriptions: typeof subs }>("/api/me/subscriptions")
@@ -35,6 +37,7 @@ export default function SettingsPage() {
       .catch(() => {});
     return () => {
       cancelled = true;
+      window.clearTimeout(t0);
     };
   }, [user]);
 

@@ -40,8 +40,8 @@ export function Header({ onToggleSidebar }: { onToggleSidebar: () => void }) {
 
   useEffect(() => {
     if (query.trim().length < 2) {
-      setResults(null);
-      return;
+      const t = window.setTimeout(() => setResults(null), 0);
+      return () => window.clearTimeout(t);
     }
     let cancelled = false;
     const t = window.setTimeout(async () => {
@@ -65,8 +65,8 @@ export function Header({ onToggleSidebar }: { onToggleSidebar: () => void }) {
 
   useEffect(() => {
     if (!user) {
-      setUnread(0);
-      return;
+      const t = window.setTimeout(() => setUnread(0), 0);
+      return () => window.clearTimeout(t);
     }
     let cancelled = false;
     const load = async () => {

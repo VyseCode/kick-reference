@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models";
 import { avatarColorFor, publicUser } from "@/lib/serialize";
-import { badRequest, conflict, unauthorized } from "@/lib/api-error";
+import { conflict, unauthorized } from "@/lib/api-error";
 import { emit } from "@/lib/domain";
 import type { loginSchema, registerSchema } from "@/lib/schemas";
 import type { z } from "zod";
